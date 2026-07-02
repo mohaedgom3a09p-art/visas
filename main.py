@@ -8,7 +8,7 @@ from flask import Flask
 app = Flask(__name__)
 
 # ==========================================
-# 🔑 بيانات البوت والآيديات
+# 🔑 بيانات البوت والآيديات (جاهزة بالكامل)
 # ==========================================
 BOT_TOKEN = "8889630212:AAHc8EyGdhiJDq6uIfgDYlIX_-A7TrCyS9I"
 ALLOWED_USERS = {7906637031, 6199220525, 8520205949, 8877182287}
@@ -248,7 +248,6 @@ def process_update(update):
             return
             
         else:
-            # تم إصلاحها لمنع التكرار والحظر من تليجرام
             send_main_menu(chat_id)
             return
 
@@ -398,8 +397,8 @@ def process_update(update):
                 msg = f"💎 **تفاصيل البطاقة:**\n\n🔢 النهاية: `[ {last4} ]`\n💰 الرصيد المتاح: `${row[3]}`\n🔄 العداد: `{row[4]}`\n⏳ الوقت: {get_time_left(row[1], row[6])}"
                 keyboard = {"inline_keyboard": [
                     [{"text": "✏️ تعديل", "callback_data": f"edit_prompt_{last4}"}, {"text": "❌ حذف", "callback_data": f"del_{card_id}"}],
-                    [{"text": "🔙 رجوع", "callback_data": "back_to_main"}
-                ]]}
+                    [{"text": "🔙 رجوع", "callback_data": "back_to_main"}]
+                ]}
                 if msg_id: tg_request("editMessageText", {"chat_id": chat_id, "message_id": msg_id, "text": msg, "parse_mode": "Markdown", "reply_markup": keyboard})
 
         elif data.startswith("del_"):
@@ -469,6 +468,7 @@ def start_polling():
             time.sleep(3)
 
 if __name__ == "__main__":
+    # تنظيف أي Webhook قديم على السيرفر لضمان عمل الأزرار فوراً
     try:
         requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/deleteWebhook")
     except: 
